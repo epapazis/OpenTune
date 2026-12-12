@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original OpenTune mark: a tuning arc with a centred needle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,66 A24,24 0 0 1 78,66"
+        android:strokeColor="#7A8494"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <!-- Needle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,70 L54,42"
+        android:strokeColor="#3DDC84"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <!-- Pivot -->
+    <path
+        android:fillColor="#3DDC84"
+        android:pathData="M54,70m-5,0a5,5 0 1,1 10,0a5,5 0 1,1 -10,0" />
+</vector>

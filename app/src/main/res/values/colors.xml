@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="opentune_window_bg">#0E1116</color>
+    <color name="opentune_icon_bg">#0E1116</color>
+    <color name="opentune_icon_fg">#3DDC84</color>
+</resources>

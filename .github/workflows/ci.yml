@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      # Consider pinning these actions to full commit SHAs for supply-chain safety;
+      # Dependabot (see dependabot.yml) will keep them updated either way.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      # ubuntu-latest images ship with an Android SDK (ANDROID_HOME) including recent platforms.
+      - name: Unit tests
+        run: ./gradlew test
+      - name: Debug APK
+        run: ./gradlew :app:assembleDebug
+      - name: Verify the merged manifest requests only the intended permissions
+        run: |
+          ./gradlew :app:processReleaseMainManifest
+          manifest=$(find app/build -name AndroidManifest.xml -path "*merged_manifests/release*" | head -n 1)
+          echo "Checking $manifest"
+          perms=$(grep -o 'uses-permission[^>]*android:name="[^"]*"' "$manifest" | grep -o 'android\.permission\.[A-Z_]*' | sort -u | tr '\n' ' ')
+          echo "Permissions: $perms"
+          test "$perms" = "android.permission.RECORD_AUDIO android.permission.VIBRATE " || { echo "Unexpected permission set"; exit 1; }
